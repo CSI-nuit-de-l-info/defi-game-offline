@@ -27,6 +27,20 @@ def asset(request, filename):
     return response
 
 
+def root_file(name, content_type):
+    # Files Vite copies from frontend/public to the root of dist: the offline
+    # mini-game and the service worker that shows it when the network is down.
+    # Revalidated on every visit so a new deploy replaces them at once.
+    def view(request):
+        file = DIST / name
+        if not file.is_file():
+            raise Http404
+        response = FileResponse(file.open('rb'), content_type=content_type)
+        response.headers['Cache-Control'] = 'no-cache'
+        return response
+    return view
+
+
 urlpatterns = [
     path('api/exhibits/', catalogue),
     path('api/investigation/', investigation),
@@ -38,5 +52,7 @@ urlpatterns = [
     path('api/account/progress/', accounts.progress),
     path('api/account/delete/', accounts.delete_account),
     re_path(r'^assets/(?P<filename>[^/]+)$', asset),
+    path('sw.js', root_file('sw.js', 'text/javascript; charset=utf-8')),
+    path('offline.html', root_file('offline.html', 'text/html; charset=utf-8')),
     path('', frontend),
 ]

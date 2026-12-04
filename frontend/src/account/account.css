@@ -60,7 +60,6 @@
 .account-field input[aria-invalid="true"] { border-color: var(--danger); }
 .account-hint { margin: 0; font-size: .85rem; color: var(--muted); }
 .account-field-error, .account-error { margin: 0; color: var(--danger); font-weight: 650; font-size: .92rem; }
-.account-field-error::before { content: '⚠ '; }
 .account-error:empty { display: none; }
 .account-input { position: relative; }
 .account-reveal { position: absolute; top: 50%; transform: translateY(-50%); right: .35rem; min-height: 2.3rem; padding: .3rem .7rem; border: 0; border-radius: .45rem;

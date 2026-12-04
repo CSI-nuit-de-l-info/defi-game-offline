@@ -29,6 +29,7 @@ import './passport/passport.css';
 import { LegacyPassport } from './passport/LegacyPassport.jsx';
 import { restorePassport } from './passport/summary.js';
 import { EntranceDepth } from './museum/EntranceDepth.jsx';
+import { OfflineArcade, registerOfflineGame } from './OfflineArcade.jsx';
 import { useAccount } from './account/useAccount.js';
 import { hasProgress } from './account/accountProgress.js';
 import { AccountButton, AccountPage } from './account/AccountPage.jsx';
@@ -327,11 +328,13 @@ function App() {
     </main>
     <footer className="wrap bar footer"><span>Horizon 2046</span><span>La Nuit de l’Info · 20e édition</span></footer>
     <TimeWarp journey={journey} />
+    <OfflineArcade />
     <JourneyRail active={atHome && exhibits.length > 0} />
     <VisitDialog visit={visit} exhibits={visit?.items ?? exhibits} modalRef={modalRef} onClose={close}
       onGo={index => go(index, true, visit.items)} onJump={hash => { destination.current = hash; modalRef.current.close(); }} />
   </>;
 }
 
+registerOfflineGame();
 createRoot(document.getElementById('root')).render(<App />);
 
