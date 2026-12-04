@@ -11,6 +11,14 @@ Musée interactif en français pour la Nuit de l’Info 2026. La frise relie dix
 
 Tailwind gère les grilles et les mises en page adaptatives. La feuille CSS du musée définit les couleurs, la typographie, les animations et les composants spécifiques.
 
+## Défi KPS · Le pingouin prend la page !
+
+**PENGUIN – THE HTML TAKEOVER** est le mini-jeu réalisé pour le défi de Kernel Panic Systems (ESIEA Paris). Les plateformes, les portes, les objets, les ennemis et les consoles sont de vrais éléments HTML (`div`, `p`, `ul`/`li`, `button`, `form`, `span`), sans `canvas` ni moteur de jeu. Pingo, le pingouin de KPS, traverse trois niveaux jusqu’au combat contre le Kernel Overlord.
+
+- **Jouer** : http://127.0.0.1:8000/offline.html une fois le musée démarré, ou `/offline.html` sur toute instance.
+- **Écran hors connexion** : sans réseau, le musée affiche le jeu au lieu d’une page d’erreur, comme le dinosaure de Chrome. Une coupure pendant la visite l’ouvre aussi par-dessus la page.
+- **Documentation complète** : [README_GAME.md](README_GAME.md) (commandes, règles, éléments HTML détournés, architecture, tests et aide à la démonstration).
+
 ## Démarrer
 
 Prérequis : Python 3.12 et Node.js 22.12 ou ultérieur. Depuis la racine `NI2026`, sous PowerShell :
@@ -44,7 +52,7 @@ Ouvrir **http://127.0.0.1:8080**. Le navigateur reçoit les fichiers de la démo
 - Le bandeau **Démonstration hors ligne** confirme que les archives sont embarquées. Un second indicateur s’affiche dans le dossier lorsqu’il résout les décisions sur l’appareil.
 - Ouvrir une fiche depuis la frise, puis terminer l’enquête pour vérifier le passeport. Lancer une nouvelle partie pour tester l’autre branche.
 - Si l’API tombe après le chargement d’une page en ligne, la version embarquée peut prendre le relais sans télécharger d’autre fichier pour l’enquête. Une enquête passée hors ligne se termine sur cette source. Rejouer tente une nouvelle connexion.
-- Les ports 8000 et 8080 correspondent à des origines différentes. Chacun a son propre stockage. L’application ne garantit pas le premier chargement d’une page distante sans réseau et ne possède pas de service worker.
+- Les ports 8000 et 8080 correspondent à des origines différentes. Chacun a son propre stockage. L’application ne garantit pas le premier chargement d’une page distante sans réseau. Son service worker n’enregistre que le mini-jeu de secours (voir [README_GAME.md](README_GAME.md)), pas le musée.
 - Le build embarque les JSON utilisés par Django. Reconstruire le frontend et déployer les deux parties ensemble quand les données changent. Redémarrer Vite et Django après une modification de ces fichiers en développement.
 
 ## Vérifications
@@ -204,5 +212,7 @@ python backend/manage.py migrate
 | POST | `/api/account/logout/` | Ferme la session |
 | GET / PUT | `/api/account/progress/` | Lit ou remplace `{"progress":{"passport","mission"}}` (48 Ko au plus) |
 | POST | `/api/account/delete/` | `{"password"}`, supprime le compte et sa progression |
+
+Django sert aussi `/offline.html` (le mini-jeu) et `/sw.js` (son service worker) depuis `frontend/dist/`.
 
 Image d’ouverture : [Cosmic Cliffs, ESA/Webb](https://esawebb.org/images/weic2205a/) · NASA, ESA, CSA et STScI.
